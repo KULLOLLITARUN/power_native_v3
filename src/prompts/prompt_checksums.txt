@@ -1,0 +1,9 @@
+# Prompt file checksums — frozen at 2026-03-19T02:56:11.767512+00:00
+# run_id: full_run_20260319_025550
+# These files are FROZEN. Do not modify after Step 7.
+
+system.txt  bd118331dc4835be5dc5a46a0b8e53f5268c278bbe6d979fe858c60a36a76c82
+visual_gen_zero_shot.txt  402ac0eb0fd91d42e776e1e42c21e42f0ef50db7b9b7ce0ed0cad42d5c80de42
+few_shot_examples.txt  fba9ea2420ba648d1c55ad46b09b00dba22919b0077fabccea91f002a75579b7
+visual_gen_few_shot.txt  8a755158df08fb95dc161adc114ca409ec7562015fdc376ddc63a18acd825fd5
+prompt_builder.py  6f7009900adbda125af7cbc85f12916571c47c62f38eae2bd9d7e10dbee975c1

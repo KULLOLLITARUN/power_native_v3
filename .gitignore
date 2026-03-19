@@ -1,0 +1,6 @@
+data/processed/visuals_canonical.jsonl
+data/processed/visuals_supervised_master.jsonl
+data/processed/*.jsonl
+outputs/
+artifacts/
+logs/

@@ -1,0 +1,50 @@
+You will be shown two examples of visual metadata and their correct canonical
+JSON output. Study the pattern. Then generate the canonical JSON for the new
+visual shown after the examples.
+
+--- EXAMPLE 1 — Bar Chart (column-based visual) ---
+Input:
+{
+  "visualType": "barChart",
+  "title": "Sales by Country",
+  "queryFields": [
+    {"table": "Geography", "column": "Country", "role": "Axis"},
+    {"table": "Sales", "column": "TotalSales", "role": "Value", "aggregate": "Sum"}
+  ],
+  "filters": [],
+  "formatSettings": {"dataColors": ["#0078D4"]}
+}
+Output:
+{"visual_type":"barChart","title":"Sales by Country","tables":["Geography","Sales"],"columns":[{"table":"Geography","name":"Country","role":"Axis"},{"table":"Sales","name":"TotalSales","role":"Value"}],"measures":[],"roles":{"Axis":["Geography.Country"],"Value":["Sales.TotalSales"]},"filters":[],"style":{"dataColors":["#0078D4"]}}
+
+Key decisions in Example 1:
+- columns contains only dimension columns, not measures
+- measures is empty because no measures are present
+- roles maps each role to "table.column" strings
+- style copies formatSettings compactly
+- output is compact single-line JSON with no whitespace
+
+--- EXAMPLE 2 — Card (measure with DAX expression) ---
+Input:
+{
+  "visualType": "card",
+  "title": "Total Cost",
+  "queryFields": [
+    {
+      "table": "Finance",
+      "measure": "Total Cost",
+      "expression": "SUM(Finance[Cost])",
+      "role": "Fields"
+    }
+  ],
+  "filters": [],
+  "formatSettings": {"displayUnits": "thousands"}
+}
+Output:
+{"visual_type":"card","title":"Total Cost","tables":["Finance"],"columns":[],"measures":[{"name":"Total Cost","expression":"SUM(Finance[Cost])"}],"roles":{"Fields":["Finance.Total Cost"]},"filters":[],"style":{"displayUnits":"thousands"}}
+
+Key decisions in Example 2:
+- columns is empty because the only queryField is a measure, not a column
+- measures contains the measure with its DAX expression preserved
+- roles maps the role to the measure using "table.measure_name" format
+- tables still lists the source table even when only a measure is bound

@@ -1,0 +1,26 @@
+Task: Generate the canonical visual JSON for the following Power BI visual.
+
+--- VISUAL IDENTITY ---
+Category:      {visual_category}
+Type:          {visual_type}
+Project:       {project_name}
+Page:          {page_name}
+Title:         {visual_title}
+
+--- VISUAL METADATA ---
+{visual_record_json}
+
+--- OUTPUT SCHEMA ---
+Return a JSON object with exactly these top-level keys:
+{
+  "visual_type":  string — the visual type identifier,
+  "title":        string — the visual title, empty string if blank,
+  "tables":       list of table name strings (deduplicated),
+  "columns":      list of {"table": string, "name": string, "role": string},
+  "measures":     list of {"name": string, "expression": string or null},
+  "roles":        object mapping each role name to list of "table.column" strings,
+  "filters":      list of {"field": string, "type": string, "values": list},
+  "style":        object containing visual formatting properties
+}
+
+Return only the JSON object. Nothing else.
